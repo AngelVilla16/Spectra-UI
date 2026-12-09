@@ -1,1 +1,71 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0512;
+  color: #f5f3ff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(192, 132, 252, 0.35);
+  color: #fff;
+}
+
+/* Texto con degradado espectral, muy contenido para no perder elegancia */
+.spectra-text {
+  background-image: linear-gradient(
+    100deg,
+    #ddd6fe 0%,
+    #e9d5ff 22%,
+    #f0abfc 44%,
+    #c4b5fd 66%,
+    #ddd6fe 88%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: spectra-shimmer 9s ease-in-out infinite;
+}
+
+@keyframes spectra-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Aparición suave y escalonada del contenido del hero */
+@keyframes spectra-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spectra-rise {
+  animation: spectra-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .spectra-rise,
+  .spectra-text {
+    animation: none;
+  }
+}
