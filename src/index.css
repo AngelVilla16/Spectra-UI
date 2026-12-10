@@ -1,1 +1,110 @@
 @import "tailwindcss";
+
+/*
+ * Tokens de Spectra UI.
+ * `static` mantiene todas las variables disponibles aunque no se usen
+ * como utilidad, para poder documentarlas y consumirlas con var().
+ */
+@theme static {
+  /* Superficies */
+  --color-ink-950: #0a0512;
+  --color-ink-900: #0d0716;
+  --color-ink-800: #140b22;
+  --color-ink-700: #1b1029;
+
+  /* Texto */
+  --color-mist-50: #f5f3ff;
+  --color-mist-100: #ede9fe;
+  --color-mist-200: #ddd6fe;
+  --color-mist-300: #c4b5fd;
+  --color-mist-400: #a78bfa;
+
+  /* Espectro */
+  --color-spectra-pink: #ec4899;
+  --color-spectra-fuchsia: #e879f9;
+  --color-spectra-violet: #a78bfa;
+  --color-spectra-indigo: #6366f1;
+  --color-spectra-blue: #3b82f6;
+
+  /* Radios */
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+
+  /* Sombras */
+  --shadow-beam: 0 20px 40px -12px rgba(236, 72, 153, 0.6),
+    0 18px 45px -10px rgba(59, 130, 246, 0.55);
+  --shadow-glow: 0 10px 40px -12px rgba(168, 85, 247, 0.8);
+
+  /* Animaciones */
+  --animate-rise: spectra-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-shimmer: spectra-shimmer 9s ease-in-out infinite;
+}
+
+/* Degradado de marca: rosa → índigo → azul eléctrico */
+@utility bg-beam {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-spectra-pink) 0%,
+    var(--color-spectra-indigo) 55%,
+    var(--color-spectra-blue) 100%
+  );
+}
+
+/* Texto con degradado espectral y brillo animado */
+@utility text-spectra {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-mist-200) 0%,
+    var(--color-mist-100) 22%,
+    var(--color-spectra-fuchsia) 44%,
+    var(--color-mist-300) 66%,
+    var(--color-mist-200) 88%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-mist-50);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--color-spectra-violet) 35%, transparent);
+  color: #fff;
+}
+
+@keyframes spectra-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes spectra-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
