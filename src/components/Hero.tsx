@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative isolate w-full overflow-hidden bg-[#0a0512] text-white"
+      className="relative isolate w-full overflow-hidden bg-ink-950 text-white"
     >
       {/* Capas de fondo: halos, retícula y haz de luz */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -34,26 +34,28 @@ export default function Hero() {
 
       <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl flex-col items-center justify-center px-6 py-24 text-center sm:py-28">
         <div
-          className="spectra-rise inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 backdrop-blur"
+          className="inline-flex animate-rise items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 backdrop-blur motion-reduce:animate-none"
           style={{ animationDelay: '0ms' }}
         >
           <PrismMark className="h-4 w-4" />
-          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-violet-200/80">
+          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-mist-200/80">
             Spectra UI
           </span>
         </div>
 
         <h1
-          className="spectra-rise mt-8 max-w-4xl text-balance text-5xl font-light leading-[1.03] tracking-[-0.04em] text-white sm:text-6xl lg:text-[5.25rem]"
+          className="mt-8 max-w-4xl animate-rise text-balance text-5xl font-light leading-[1.03] tracking-[-0.04em] text-white motion-reduce:animate-none sm:text-6xl lg:text-[5.25rem]"
           style={{ animationDelay: '90ms' }}
         >
           Interfaces
           <br className="hidden sm:block" />{' '}
-          <span className="spectra-text">espectrales.</span>
+          <span className="text-spectra animate-shimmer motion-reduce:animate-none">
+            espectrales.
+          </span>
         </h1>
 
         <p
-          className="spectra-rise mt-6 max-w-xl text-pretty text-base leading-relaxed text-violet-100/60 sm:text-lg"
+          className="mt-6 max-w-xl animate-rise text-pretty text-base leading-relaxed text-mist-100/60 motion-reduce:animate-none sm:text-lg"
           style={{ animationDelay: '180ms' }}
         >
           Componentes accesibles y enfocados en la reutilización. Interfaces con
@@ -61,12 +63,12 @@ export default function Hero() {
         </p>
 
         <div
-          className="spectra-rise mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+          className="mt-10 flex w-full animate-rise flex-col items-center justify-center gap-3 motion-reduce:animate-none sm:w-auto sm:flex-row"
           style={{ animationDelay: '270ms' }}
         >
           <a
             href="#componentes"
-            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-7 text-sm font-medium text-white shadow-[0_10px_40px_-12px_rgba(168,85,247,0.8)] transition-colors duration-300 hover:from-violet-400 hover:to-fuchsia-400 sm:w-auto"
+            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-7 text-sm font-medium text-white shadow-glow transition-colors duration-300 hover:from-violet-400 hover:to-fuchsia-400 sm:w-auto"
           >
             Explorar componentes
             <svg
@@ -85,15 +87,15 @@ export default function Hero() {
             </svg>
           </a>
           <a
-            href="#documentacion"
-            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/10 bg-white/[0.03] px-7 text-sm font-medium text-violet-50 transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.07] sm:w-auto"
+            href="#/docs"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/10 bg-white/[0.03] px-7 text-sm font-medium text-mist-50 transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.07] sm:w-auto"
           >
             Documentación
           </a>
         </div>
 
         <ul
-          className="spectra-rise mt-14 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-violet-200/45"
+          className="mt-14 flex animate-rise flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-mist-200/45 motion-reduce:animate-none"
           style={{ animationDelay: '360ms' }}
         >
           {traits.map((trait, index) => (
@@ -101,7 +103,7 @@ export default function Hero() {
               {index > 0 && (
                 <span
                   aria-hidden="true"
-                  className="h-1 w-1 rounded-full bg-violet-300/30"
+                  className="h-1 w-1 rounded-full bg-mist-300/30"
                 />
               )}
               {trait}
@@ -113,7 +115,7 @@ export default function Hero() {
       {/* Filo inferior espectral, muy discreto */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-400/40 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-spectra-violet/40 to-transparent"
       />
     </section>
   );

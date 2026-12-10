@@ -49,11 +49,22 @@ También puedes usar `npm`, `pnpm` o `yarn` con los scripts equivalentes.
 ├── public/              # Recursos estáticos
 ├── src/
 │   ├── assets/          # Imágenes y recursos de la app
-│   ├── components/      # Componentes de la demo (Hero, PrismMark)
-│   ├── App.tsx          # Layout, header y vista/demo
+│   ├── components/
+│   │   ├── CodeBlock.tsx    # Bloque de código con botón de copiar
+│   │   ├── Hero.tsx         # Hero de la landing
+│   │   ├── PrismMark.tsx    # Logotipo de prisma
+│   │   ├── SectionBeam.tsx  # Sección demo del Beam Button
+│   │   └── ui/              # Componentes de la librería (BeamButton)
+│   ├── data/
+│   │   └── beam-button.ts   # Código y snippets para previews/docs
+│   ├── lib/
+│   │   └── useHashRoute.ts  # Router ligero por hash (sin dependencias)
+│   ├── pages/
+│   │   └── DocsPage.tsx     # Página de documentación
+│   ├── App.tsx          # Layout, header y selección de página
 │   ├── App.css          # Estilos heredados de la plantilla
 │   ├── main.tsx         # Punto de entrada
-│   └── index.css        # Estilos globales, tema y animaciones (Tailwind)
+│   └── index.css        # Tokens, utilidades y animaciones (Tailwind)
 ├── index.html
 ├── package.json
 └── vite.config.ts
@@ -74,31 +85,70 @@ src/
 
 La app incluye una landing de presentación con la identidad visual de Spectra UI:
 
-- **Hero** (`src/components/Hero.tsx`): composición centrada sobre un fondo morado profundo, con halos de luz, retícula sutil y un haz espectral. Usa el texto degradado `.spectra-text` y la animación de entrada `.spectra-rise`, definidos en `src/index.css`.
+- **Hero** (`src/components/Hero.tsx`): composición centrada sobre un fondo morado profundo, con halos de luz, retícula sutil y un haz espectral. Usa las utilidades `text-spectra` y `animate-rise`, definidas en `src/index.css`.
 - **PrismMark** (`src/components/PrismMark.tsx`): logotipo de prisma que descompone la luz, reutilizable en el header y el hero.
-- **Header** en `src/App.tsx`: navegación sticky con blur y la marca Spectra.
+- **Header** en `src/App.tsx`: navegación sticky con blur, marca Spectra y enlaces a la landing y a la documentación.
+- **SectionBeam** (`src/components/SectionBeam.tsx`): sección del componente **Beam Button** con preview interactivo y bloque de código copiable.
+- **DocsPage** (`src/pages/DocsPage.tsx`): página de documentación con navegación lateral, instalación, tokens y referencia de componentes.
+
+### Beam Button
+
+`src/components/ui/BeamButton.tsx` es un botón con degradado de rosa a azul eléctrico (`bg-beam`). En hover **solo se eleva y enciende una sombra del mismo color** (`shadow-beam`), sin cambiar el degradado. Incluye estados `focus-visible` y respeta `prefers-reduced-motion`.
+
+## Documentación
+
+La documentación se sirve con un router por hash, sin dependencias externas:
+
+- `#/` — landing.
+- `#/docs` — introducción.
+- `#/docs/instalacion` — instalación y CSS base.
+- `#/docs/tokens` — referencia de tokens de diseño.
+- `#/docs/beam-button` — referencia del Beam Button (preview, código, uso y props).
+
+Incluye navegación lateral con sección activa, previews interactivos y bloques de código copiables mediante `src/components/CodeBlock.tsx`.
+
+## Tokens
+
+Los tokens viven en `src/index.css` dentro de `@theme static` y se consumen como utilidades de Tailwind o con `var(--color-…)`.
+
+| Grupo | Tokens |
+| --- | --- |
+| Superficies | `ink-950`, `ink-900`, `ink-800`, `ink-700` |
+| Texto | `mist-50`, `mist-100`, `mist-200`, `mist-300`, `mist-400` |
+| Espectro | `spectra-pink`, `spectra-fuchsia`, `spectra-violet`, `spectra-indigo`, `spectra-blue` |
+| Radios | `--radius-card` → `rounded-card`, `--radius-panel` → `rounded-panel` |
+| Sombras | `--shadow-beam` → `shadow-beam`, `--shadow-glow` → `shadow-glow` |
+| Animaciones | `--animate-rise` → `animate-rise`, `--animate-shimmer` → `animate-shimmer` |
+| Utilidades | `bg-beam`, `text-spectra` |
+
+Ejemplos: `bg-ink-950`, `text-mist-100/60`, `border-white/10`, `hover:shadow-beam`.
 
 ### Identidad visual
 
-- **Paleta**: morados profundos (`#0a0512`) con acentos violeta, fucsia e índigo.
+- **Paleta**: morados profundos (`ink-950`) con acentos rosa, fucsia, violeta, índigo y azul (`spectra-*`).
 - **Estética**: minimalista y elegante; tipografía ligera, mucho aire y detalles apenas perceptibles.
 - **Motivo**: el prisma y el espectro de luz evocan el nombre *Spectra*.
 - **Accesibilidad**: las animaciones respetan `prefers-reduced-motion`.
 
 ## Cómo usar los componentes
 
-1. Explora los componentes disponibles en `src/components`.
-2. Copia el archivo (o los archivos) del componente que necesites a tu proyecto.
-3. Ajusta las clases de Tailwind, las variantes y la API según tu caso de uso.
-4. Importa y usa el componente como cualquier otro componente de React.
+1. Añade los tokens de `src/index.css` a tu CSS global (o adapta los nombres).
+2. Explora los componentes disponibles en `src/components/ui`.
+3. Copia el archivo (o los archivos) del componente que necesites a tu proyecto.
+4. Ajusta las clases de Tailwind, las variantes y la API según tu caso de uso.
+5. Importa y usa el componente como cualquier otro componente de React.
 
-Ejemplo de uso esperado:
+Ejemplo de uso:
 
 ```tsx
-import { Button } from "@/components/ui/button"
+import { BeamButton } from './components/ui/BeamButton';
 
 export function Example() {
-  return <Button>Guardar cambios</Button>
+  return (
+    <BeamButton onClick={() => console.log('beam')}>
+      Continuar
+    </BeamButton>
+  );
 }
 ```
 
@@ -113,7 +163,7 @@ export function Example() {
 
 ## Estado del proyecto
 
-Este repositorio está en una etapa inicial. La base técnica (React + Vite + Tailwind) y la identidad visual están listas, con una landing de presentación funcional. Los componentes de la librería se irán incorporando progresivamente en `src/components/ui`.
+Este repositorio está en una etapa inicial. La base técnica (React + Vite + Tailwind), la identidad visual, la landing de presentación, los tokens de diseño y la página de documentación ya están listos. Los componentes de la librería se irán incorporando progresivamente en `src/components/ui`.
 
 ## Licencia
 
